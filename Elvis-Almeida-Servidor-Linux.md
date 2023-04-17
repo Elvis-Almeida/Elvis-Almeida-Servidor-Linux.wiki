@@ -2,7 +2,7 @@
 
 # Introdução
 
-Essa wiki documenta todas as etapas de implementação de um servidor apache proposto pelo professor [Paulo Henrique Sousa Barbosa](https://github.com/agenteph) na disciplina de Redes II do curso de Ciência da Computação do Instituto Federal de Educação, Ciência e Tecnologia do Maranhão - Campus Imperatriz (IFMA). Projeto implementado por [Elvis Rodrigues Almeida](https://github.com/Elvis-Almeida)
+Essa wiki documenta todas as etapas de implementação de um servidor apache proposto pelo professor [Paulo Henrique Sousa Barbosa](https://github.com/agenteph) na disciplina de Redes de Computadores II do curso de Ciência da Computação do Instituto Federal de Educação, Ciência e Tecnologia do Maranhão - Campus Imperatriz (IFMA). Projeto implementado por [Elvis Rodrigues Almeida](https://github.com/Elvis-Almeida)
 
 Em toda nossa jornada iremos utilizar uma máquina virtual, mas após a criação da máquina virtual e execução do `.iso` todo o resto será igual a um computador real após a execução do pen-drive bootável. Irei considerar que você saiba criar e executar um pen-drive bootável *(caso queira instalar em seu computador físico)* e também instalar o [VitualBox](https://www.virtualbox.org/) em seu PC, mas se você não tem esse conhecimento de como fazer, aqui estão alguns links que te ajudaram nisso:
 
@@ -14,7 +14,7 @@ Em toda nossa jornada iremos utilizar uma máquina virtual, mas após a criaçã
 
 ---
 
-## Especificação do computador utilizado
+## Especificação do computador
 
 Processador: Intel® Core™ i5-9300H CPU @ 2.40GHz × 8<br>
 Memória ram: 8GB<br>
@@ -25,7 +25,7 @@ Placa de rede: Gigabit<br>
 
 # Instalando servidor
 
-## Baixando `.iso` do ubunto server
+## Baixando `.iso`
 
 Para baixar o `.iso` é muito simples, basta acessar o site oficial de download https://ubuntu.com/download/server e clicar em "Download Ubuntu Server". A versão que irei utilizar é a *Ubuntu Server 22.04.2 LTS*
 
@@ -71,7 +71,7 @@ Para isso vamos em **Configurações**.
 
 ![Captura de tela de 2023-03-21 22-27-36](https://user-images.githubusercontent.com/70353348/226778223-c8cae63f-ea78-4bcf-9bee-0013e31c2b6b.png)
 
-Depois selecione **Rede**, na janela de rede em **Conectado a**, selecione a opção **Placa em modo bridge** (*isso fará o computador virtual pegar o ip da sua rede real, dessa forma tornando possivel conectarmos ao servidor mais tarde*) e na opção avançado desmarque a caixinha de **Cabo conectado**. 
+Depois selecione **Rede**, na janela de rede em **Conectado a**, selecione a opção **Placa em modo bridge** (*isso fará o computador virtual pegar o ip da sua rede real, dessa forma tornando possivel conectarmos ao servidor mais tarde*) e na opção avançado desmarque a caixinha de **Cabo conectado** (*isso fará nossa instalação ser mais rápida, pois não irá baixar pacotes durante a instalação o que pode causar demora*). 
 
 ![Captura de tela de 2023-03-21 21-55-47](https://user-images.githubusercontent.com/70353348/226780008-fd604953-2cc2-45fa-b1c3-73e1ba0fdd1c.png)
 
@@ -145,7 +145,7 @@ Se tudo estiver Ok você estará logado em seu servidor.
 
 # Utilitários e configurações 
 
-## Atualizando bibliotecas
+## Atualizando pacotes
 
 Agora podemos voltar na configuração de rede da maquina vitual e selecionar a caixa *Cabo conectado* para podermos usar internet no computador virtual.
 
@@ -157,7 +157,7 @@ Para entrar nesse modo basta digitar o comando `sudo su` e depois digitar a senh
 
 ![Captura de tela de 2023-03-21 22-32-31](https://user-images.githubusercontent.com/70353348/226785746-ad0f279b-c072-4cdf-a693-0a2e24d41efd.png)
 
-Para atualizarmos as bibliotecas é só digitar o comando `apt update && apt upgrade` para baixar e atualizar.
+Para atualizarmos as pacotes é só digitar o comando `apt update && apt upgrade` para baixar e atualizar.
 
 ![Captura de tela de 2023-03-21 22-34-51](https://user-images.githubusercontent.com/70353348/226785751-9128581c-1c1b-4c64-b6cf-75dc98750a24.png)
 
@@ -169,7 +169,7 @@ Ele irá perguntar se deseja continuar, é só digitar **y** e apetar **Enter**.
 
 Nessa parte vamos instalar algums utilitários que usaremos durante a instalação do apache, para isso utilizaremos o código `apt install nano inetutils-ping net-tools ip-tables iptraf-ng man-db openssh-server zip` que intalará todo o que precisamos por enguanto.
 
-nesse comando instalaremos as seguites bibliotecas:
+nesse comando instalaremos as seguites pacotes:
 
 **Nano**: é um editor de texto simples e fácil de usar, com recursos básicos como edição, busca e substituição de texto.
 
@@ -189,7 +189,7 @@ nesse comando instalaremos as seguites bibliotecas:
 
 ![Captura de tela de 2023-03-22 16-35-47](https://user-images.githubusercontent.com/70353348/228021137-698c62b3-6d4a-4763-9b43-52bd0c1228de.png)
 
-## Configurando SSH
+# Serviço SSH
 
 > :warning: Todas as configurações no linux são arquivos 
 
@@ -217,7 +217,7 @@ Para sabermos se tudo está correndo de forma certa após reiniciarmos vamos dig
 
 Vemos que está funcionando corretamente 
 
-## Acessando servidor via SSH
+## Acessando SSH
 
 Para conectar precisamos saber o IP do servidor, para isso vamos digitar o comando `ifconfig`
 
@@ -241,7 +241,7 @@ Agora vocẽ está conectado via SSH ao terminal do seu servidor
 
 ![Captura de tela de 2023-03-23 15-09-04](https://user-images.githubusercontent.com/70353348/228031335-5fc47ff5-bd6c-44be-a2e9-701c5bd2e8b1.png)
 
-# Apache 
+# Servidor Web (Apache) 
 
 ## Sobre o apache
 
@@ -352,7 +352,7 @@ Após essas modificações iremos reiniciar e testar se está tudo Ok.
 
 ![Captura de tela de 2023-03-23 15-34-02](https://user-images.githubusercontent.com/70353348/229377922-61bb9f34-ded9-443a-b7df-85b6f1d61c05.png)
 
-### Baixando e instalando site
+### Adicionando site
 
 Agora vamos trocar o site padrão que veio no apache para poder deixar nosso ambiente mais bonito, para isso vamos acessar o site https://html5up.net/ onde temos varios sites html para baixar.
 
@@ -390,7 +390,7 @@ Caso queira modificar o site, é só mexer nos arquivos que baixou, eu fiz umas 
 
 Pronto agora finalizamos nossa configuração do apache.
 
-# DNS 
+# Serviço DNS 
 
 ## Sobre 
 
@@ -402,7 +402,7 @@ Para baixar e instalar basta digitar esse código `apt install bind9 bind9-utils
 
 Onde temos os pacotes:
 
-**bind9** que contém os arquivos necessários para instalar e executar o servidor DNS BIND9. Isso inclui os arquivos de configuração, bibliotecas e executáveis necessários para executar o servidor.
+**bind9** que contém os arquivos necessários para instalar e executar o servidor DNS BIND9. Isso inclui os arquivos de configuração, pacotes e executáveis necessários para executar o servidor.
 
 **bind9-utils** que contém utilitários e ferramentas adicionais relacionados ao BIND9, como o utilitário "dig" para consultas DNS, o utilitário "nslookup" para resolução de nomes de domínio, entre outros.
 
@@ -437,7 +437,7 @@ E o arquivo de log pode ser acessado por esse comando `journalctl -u named.servi
 
 ![image](https://user-images.githubusercontent.com/70353348/229381043-ec5644e2-27e6-436c-a3e3-8d7ed224954d.png)
 
-## configurando 
+## Configurando 
 
 Vamos começar copiando o arquivo **db.local** com o nome de **db.elvis.com** com o comando `cp nome_do_arquivo nome_do_novo_arquivo`
 
@@ -552,7 +552,7 @@ Podemos testar usando o `nslookup ip_ou_dominio` e abrindo pelo navegador.
 
 Como podemos ver, está tudo funcionando de acordo
 
-# FTP
+# Serviço FTP
 
 ## Sobre
 
@@ -648,7 +648,7 @@ Aqui é um teste de download do arquivo do servidor, e como podemos ver está de
 
 ![image](https://user-images.githubusercontent.com/70353348/229629901-74051f14-ce28-44bb-b9d7-902a20a851c4.png)
 
-# Samba
+# Serviço Samba
 
 ## Sobre 
 
@@ -656,7 +656,7 @@ O Samba é também uma solução de compartilhamento de arquivos e também de im
 
 ## Baixando e instalando 
 
-Para baixar e instalar o Samba basta digitar esse código `apt install samba samba-common` onde o pacote **samba** contém os arquivos binários e bibliotecas necessários para executar o serviço, já o pacote **samba-common** contém arquivos de configuração compartilhados entre os componentes do Samba, como os arquivos de configuração do daemon e os arquivos de configuração do cliente.
+Para baixar e instalar o Samba basta digitar esse código `apt install samba samba-common` onde o pacote **samba** contém os arquivos binários e pacotes necessários para executar o serviço, já o pacote **samba-common** contém arquivos de configuração compartilhados entre os componentes do Samba, como os arquivos de configuração do daemon e os arquivos de configuração do cliente.
 
 ## Configurando
 
@@ -834,10 +834,8 @@ agora já podemos enviar arquivos para nosso servidor, basta colocar logim e sen
 
 ![image](https://user-images.githubusercontent.com/70353348/232341690-c63a5f84-ba4f-47fa-8ad7-15899fd720cb.png)
 
-# DHCP
+# Serviço DHCP
 
-## sobre
+## Sobre
 
 O DHCP (Dynamic Host Configuration Protocol) é um protocolo de rede que permite a atribuição dinâmica de endereços IP (Internet Protocol) a dispositivos em uma rede. 
-
-
