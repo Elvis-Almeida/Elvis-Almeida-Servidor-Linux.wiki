@@ -1,3 +1,5 @@
+## Configurando
+
 > :warning: Todas as configurações no linux são arquivos 
 
 Para configurarmos o SSH vamos nesse arquivo de configuração digitando o código `nano /etc/ssh/sshd_config`
