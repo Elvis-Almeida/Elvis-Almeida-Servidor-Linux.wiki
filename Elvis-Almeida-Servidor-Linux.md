@@ -390,13 +390,76 @@ Caso queira modificar o site, é só mexer nos arquivos que baixou, eu fiz umas 
 
 Pronto agora finalizamos nossa configuração do apache.
 
+# MySQL e PHP
+
+## Sobre
+
+MySQL é um sistema gerenciador de banco de dados relacional (RDBMS) de código aberto, ele é amplamente utilizado para armazenar e gerenciar grandes volumes de dados em sites e aplicativos web ele oferece uma variedade de recursos, incluindo suporte a múltiplos usuários, segurança, integridade de dados e alta disponibilidade.
+
+PHP é uma linguagem de programação de código aberto amplamente utilizada para desenvolvimento web ela é usada principalmente para a criação de aplicativos web dinâmicos que interagem com bancos de dados, como o MySQL. O PHP permite a criação de páginas dinâmicas e interativas, além de oferecer suporte a diversas bibliotecas e frameworks para desenvolvimento web.
+
+Juntos, o MySQL e o PHP formam uma combinação popular para desenvolvimento web, o PHP é capaz de se comunicar com bancos de dados MySQL e executar operações CRUD (criar, ler, atualizar, excluir) em registros de bancos de dados, permitindo que os desenvolvedores criem aplicativos web altamente dinâmicos e interativos.
+
+## Instalando
+
+Para instalar o php basta digitar esse comando `apt-get install php libapache2-mod-php` aonde `php` é o pacote de instalação da linguagem php já o pacote `libapache2-mod-php` é um módulo do Apache que permite ao servidor Apache interpretar e executar scripts PHP.
+
+Para instalar o MySQL basta digitar esse comando `apt install MySQL-server` que será baixado e instalado em seu servidor.
+
+## Configurando
+
+Após instalado o php vamos reiniciar os serviços do apache2
+`/etc/init.d/apache2 restart`
+
+![image](https://user-images.githubusercontent.com/70353348/233841343-86a48d92-b63a-4950-9f08-20402dcb173f.png)
+
+Agora vamos na pasta `/var/www/html` com o comando `cd /var/www/html` e vamos criar uma pasta php com o `mkdir php` vamos entrar nela com `cd` e criar o arquivo **index.php** com `touch index.php` e nesse arquivo vamos adicionar o sequinte código com o comando `nano index.php`:
+
+```
+<?php
+phpinfo();
+?>
+```
+
+![image](https://user-images.githubusercontent.com/70353348/233841472-ba744447-4dc8-4ac1-9abb-411162d27046.png)
+
+Salve com Ctrl + O e feche com Ctrl + X
+
+![image](https://user-images.githubusercontent.com/70353348/233841581-526e136d-9d02-46cc-933e-4b33fa7043ca.png)
+
+Agora podemos acessar nosso servidor no endereço 192.168.43.227/php e vemos que está tudo funcionando. 
+
+![image](https://user-images.githubusercontent.com/70353348/233841696-d8bbc5b3-b6f6-4f1e-9e04-a7a5dbb1bee3.png)
+
+Você pode também configurar o php no arquivo de configuração com o código `nano /etc/php/VERSÃO/apache2/php.ini`
+
+![image](https://user-images.githubusercontent.com/70353348/233841915-0713bbfb-6ec0-4990-b622-9e6b4a8e7fe5.png)
+
+![image](https://user-images.githubusercontent.com/70353348/233841940-d145bf69-97d7-4a1a-a107-de89047a2d92.png)
+
+Após instalar o MySQL, use o comando `mysql_secure_installation` para fazer as configurações iniciais 
+
+Para vermos o se o MySQL está funcionando vamos ver o status do serviço com `systemctl status mysql`
+
+![image](https://user-images.githubusercontent.com/70353348/233845503-a3b8b58f-0527-4e28-b692-f19f736598c6.png)
+
+Vamos instalar também o PhpMyAdmin com o comando `apt install phpmyadmin`, após você terminar a instalação é só reiniciar o apache com `/etc/init.d/apache2 restart` e agora basta acessar o menu de configuração que no meu caso é **192.168.43.227/phpmyadmin** 
+
+![image](https://user-images.githubusercontent.com/70353348/233863232-35d78a2c-1ed3-4105-819b-4c7c547fd005.png)
+
+![image](https://user-images.githubusercontent.com/70353348/233862994-cc977b1d-fdc0-4364-884f-305b3c369031.png)
+
+![image](https://user-images.githubusercontent.com/70353348/233863571-d5c43de8-7145-4eae-9964-53b1cf16c89e.png)
+
+![image](https://user-images.githubusercontent.com/70353348/233863591-2928d5c6-a409-44f8-b7fb-672a0f70bc26.png)
+
 # Serviço DNS 
 
 ## Sobre 
 
 DNS significa Domain Name System (Sistema de Nomes de Domínio, em português) e é um serviço essencial para a comunicação na internet ele é responsável por converter nomes de domínio em endereços IP, permitindo que os dispositivos se comuniquem uns com os outros.
 
-## Baixando e instalando
+## Instalando
 
 Para baixar e instalar basta digitar esse código `apt install bind9 bind9-utils bind9-doc`
 
@@ -411,7 +474,6 @@ Onde temos os pacotes:
 ## Arquivos 
 
 Os arquivos de configuração ficam na pasta **/etc/bind**
-
 
 ![Captura de tela de 2023-03-23 15-49-49](https://user-images.githubusercontent.com/70353348/229380749-b0b8ac3e-d33b-4803-926e-9edd68484cfa.png)
 
@@ -558,7 +620,7 @@ Como podemos ver, está tudo funcionando de acordo
 
 O FTP (File Transfer Protocol) é um protocolo utilizado para transferir arquivos pela internet. Ele permite a transferência de arquivos de um computador para outro através da rede, seja ela local ou global.
 
-## Baixando e instalando
+## Instalando
 
 Para baixar e instalar basta digitar esse código `apt install proftpd` que baixará o pacote proftpd
 
@@ -654,7 +716,7 @@ Aqui é um teste de download do arquivo do servidor, e como podemos ver está de
 
 O Samba é também uma solução de compartilhamento de arquivos e também de impressoras, ele amplamente utilizado em redes mistas com diferentes sistemas operacionais, oferecendo uma forma simples e segura de compartilhar recursos em uma rede local ou na internet.
 
-## Baixando e instalando 
+## Instalando 
 
 Para baixar e instalar o Samba basta digitar esse código `apt install samba samba-common` onde o pacote **samba** contém os arquivos binários e pacotes necessários para executar o serviço, já o pacote **samba-common** contém arquivos de configuração compartilhados entre os componentes do Samba, como os arquivos de configuração do daemon e os arquivos de configuração do cliente.
 
@@ -672,7 +734,7 @@ Para selecionar você segura o `Shift + seta para baixo` e para apagar precione 
 
 ![image](https://user-images.githubusercontent.com/70353348/229636218-9846ed44-42d3-498b-8231-48d32bdc1c82.png)
 
-Agora vamos adicionar as seguintes configurações
+Agora vamos adicionar um exemplo de configuração (*existem várias formas de configurar essa é apenas uma delas*)
 
 ```
 [global]
@@ -702,6 +764,7 @@ path = /etc/samba/elvis
 valid users = usuarioftp1
 create mask = 0777
 force create mode = 0777
+read only = no
 ```
 
 Onde essas configurações significam:
@@ -800,7 +863,7 @@ Configurações dentro das chaves:
 
 > Cada configuração dessa pode ser colcada em qualquer chave, há muitas possibilidades de configurações aqui, mas a que irei utilizar será essa.
 
-![image](https://user-images.githubusercontent.com/70353348/232339052-608c7429-01c3-45c2-8131-829ce274e879.png)
+![image](https://user-images.githubusercontent.com/70353348/233784814-d2d81a75-f203-4874-8e88-07d6b5a11039.png)
 
 > :warning: Salve, reinicie e verifique o status
 
@@ -810,17 +873,17 @@ Para reiniciar o serviço digite o comando `/etc/init.d/smbd restart` e para ver
 
 Agora vamos criar as pastas que listamos nas configurações e das as permissões para que ela possa ser acessada.
 
-nesse primeira parte criei a pasta **elvis** usando o comando `mkdir nome_da_pasta`, listei as permissões da pasta com `ls -l` alterei o usuario da pasta para o usuarioftp1 com o omando `chown usuário:grupo_do_usuário pasta` e depois alterei as permissões com o comando `chmod 777 pasta` permitindo que a pasta seja totalmente aberta, cuidado ao fazer isso, pois pode deixar falhas de segurança. 
+Nesse primeira parte criei a pasta **elvis** usando o comando `mkdir nome_da_pasta`, listei as permissões da pasta com `ls -l` alterei o usuario da pasta para o usuarioftp1 com o omando `chown usuário:grupo_do_usuário pasta` e depois alterei as permissões com o comando `chmod 777 pasta` permitindo que a pasta seja totalmente aberta, cuidado ao fazer isso, pois pode deixar falhas de segurança. 
 
 ![image](https://user-images.githubusercontent.com/70353348/232339331-286636b6-150a-450f-b116-85e0fa53b05d.png)
 
-fiz o mesmo processo para a pasta publica. 
+Fiz o mesmo processo para a pasta publica. 
 
-agora para finalizar a configuração vamos adicionar o usuarioftp aos usuarios samba com o comando `smbpasswd -a usuário`.
+Agora para finalizar a configuração vamos adicionar o usuarioftp aos usuarios samba com o comando `smbpasswd -a usuário`.
 
 ![image](https://user-images.githubusercontent.com/70353348/232340591-b34116c6-e3cd-43bc-a731-b9ee6e70b7a8.png)
 
-agora já podemos enviar arquivos para nosso servidor, basta colocar logim e senha na pasta de usuario ou entrar como anônimo na pasta publica.
+Agora já podemos enviar arquivos para nosso servidor, basta colocar logim e senha na pasta de usuario ou entrar como anônimo na pasta publica.
 
 ![image](https://user-images.githubusercontent.com/70353348/232341386-37b2a33f-f434-4035-9102-441a1d35ca2b.png)
 
@@ -838,4 +901,683 @@ agora já podemos enviar arquivos para nosso servidor, basta colocar logim e sen
 
 ## Sobre
 
-O DHCP (Dynamic Host Configuration Protocol) é um protocolo de rede que permite a atribuição dinâmica de endereços IP (Internet Protocol) a dispositivos em uma rede. 
+O DHCP (Dynamic Host Configuration Protocol) é um protocolo de rede que permite a atribuição dinâmica de endereços IP (Internet Protocol) a dispositivos em uma rede. É o serviço que configura os ips automaticamente nas máquinas conectadas.
+
+## Instalando
+
+Para baixar e instalar o serviço basta digitar esse código `apt install isc-dhcp-server` que baixará os pacotes
+
+## Configurando 
+
+Primeiramente vamos configurar o arquivo `nano /etc/default/isc-dhcp-server`, nesse arquivo é onde apontamos qual será o nosso arquivo de configuração e onde apontaremos também qual interface de rede nosso serviço atuará. Para fazermos isso vamos descomentar o `DHCPDv4_CONF=/etc/dhcp/dhcpd.conf` que é aonde nosso arquivo de configuração está, agora vamos definir nossa interface de rede a qual nosso serviço atuará, para saber qual interface de rede você vai usar é só usar o comando `ifconfig` e escolher a interface que está utilizando, para saber qual interface está utilizando basta ver qual delas tem o **IP** da rede em que você está conectado. no meu caso é a **enp0s3**
+
+![image](https://user-images.githubusercontent.com/70353348/233788063-abe746db-8983-4640-9845-20e70a7c3f6a.png)
+
+![image](https://user-images.githubusercontent.com/70353348/233787327-cf501de6-bd70-4a2e-b479-e9cfcc1171ba.png)
+
+> :warning: Não esqueça de salvar!
+
+![image](https://user-images.githubusercontent.com/70353348/233787927-8fe1d81a-4ef0-41e2-8ad1-78822b9b4cea.png)
+
+Agora vamos para a pasta do serviço `cd /etc/dhcp/` e abrir o arquivo **dhcpd.conf** que é o que faz a configuração do servidor DHCP e define as configurações de rede que o servidor DHCP deve oferecer aos clientes. 
+
+Abrindo ele faremos as seguintes configurações, em **domain-name** irei colocar o meu **elvis.com** que foi criado anteriormente e em **domain-name-servers** colocarei o ip do meu servidor de DNS que é o `192.168.43.227` e mais outro sendo ele o servidor de DNS da CloundFLare `1.1.1.1`. O **default lease time** que é o tempo em que o cliente pode usar o endereço IP atribuído antes que ele precise renovar com o servidor DHCP vamos deixar em `86400` que é o tempo em segundos que em horas da 24, já o **max lease time** é o tempo máximo que o endereço IP pode ser mantido pelo cliente antes de precisar ser renovado vamos colocar em `172800` esse tempo também está em segundos que em horas dá 48. e vamos adicionar o **ignore client-updates** que faz que o servidor não atualize o DNS do cliente automáticamente quando ele solicita um novo ip.
+
+> :warning: Esse é apenas um exemplo de configuração, você pode alterar essas configurações conforme suas nessecidades.
+
+![image](https://user-images.githubusercontent.com/70353348/233789532-aae63e59-d7a2-4753-bb8c-bf7fc334969a.png)
+
+![image](https://user-images.githubusercontent.com/70353348/233791044-a5125e6e-8da9-47c4-8e90-0200d4ca56ae.png)
+
+Você pode adicionar uma máquina para ter um ip fixo basta adicionar esse código no arquivo substituindo o mac do computador e colocar o ip que você quer que ele tenha.
+
+```
+host meupcfixo {
+  hardware ethernet 08:00:07:26:c0:a5;
+  fixed-address 192.168.0.12;
+}
+```
+
+Agora vamos adionar esse exemplo de configuração, no meu caso eu configurei dessa forma.
+
+```
+subnet 192.168.43.0 netmask 255.255.255.0 {
+  range 192.168.43.2 192.168.43.254;
+  option domain-name-servers 192.168.43.227;
+  option domain-name "elvis.com";
+  option routers 192.168.43.1;
+  option broadcast-address 192.168.43.255;
+  default-lease-time 600;
+  max-lease-time 7200;
+}
+```
+
+> :warning: é muito provavel que você terá que adaptar o código para sua rede.
+
+![image](https://user-images.githubusercontent.com/70353348/233796764-367fc6a1-99df-4aa3-ae72-605bac9edc88.png)
+
+Onde cada opção faz o seguinte:
+
+**Subnet 192.168.43.0 netmask 255.255.255.0** - Define o endereço IP e a máscara de sub-rede da rede. O endereço IP é 192.168.43.227 e a máscara de sub-rede é 255.255.255.0, o que significa que a rede pode ter até 256 hosts (*mas somente 253 endereços IP disponíveis para alocação devido ao endereço de rede e de broadcast*).
+
+**Range 192.168.43.2 192.168.43.254** - Define o intervalo de endereços IP que podem ser alocados aos clientes. No nosso caso, o intervalo é de **192.168.43.2 a 192.168.43.254**.
+
+**Option domain-name-servers 192.168.43.227** - Especifica o endereço do servidor DNS que será fornecido aos clientes.
+
+**Option domain-name "elvis.com"** - Define o nome de domínio que será fornecido aos clientes.
+
+**Option routers 192.168.43.1** - Especifica o endereço do roteador padrão para a rede. Neste caso, o roteador padrão é 192.168.43.1.
+
+**Option broadcast-address 192.168.43.255** - Define o endereço de broadcast da rede.
+
+**Default-lease-time 600** - Define o tempo de locação padrão para os endereços IP alocados aos clientes. Neste caso, o tempo de locação padrão é de 600 segundos (*10 minutos*).
+
+**Max-lease-time 7200** - Define o tempo máximo de locação para os endereços IP alocados aos clientes. Neste caso, o tempo máximo de locação é de 7200 segundos (*2 horas*), isso diz que após 2 horas, o cliente deverá renovar a locação do endereço IP.
+
+**ddns-update-style** - Especifica como os registros DNS dinâmicos são atualizados. Em **none** ele não atualiza registros DNS dinâmicos automaticamente.
+
+> :warning: após configurar salve, reinicie o serviço e verifique o status
+
+Agora vamos reiniciar e conferir o status com `/etc/init.d/isc-dhcp-server restart` e `/etc/init.d/isc-dhcp-server status`
+
+![image](https://user-images.githubusercontent.com/70353348/233796853-50549cb1-1180-4d09-b525-4f6ce70b71ba.png)
+
+Caso haja algum erro você pode verificar o log do serviço com esse comando `journalctl -u isc-dhcp-server`.
+
+Aqui vemos no mesmo log mensionado acima que um computador se conectou e recebeu ip de nosso servidor
+
+![image](https://user-images.githubusercontent.com/70353348/233797076-9bf3aecd-ccb7-4b66-8b2b-a2e41242b9ba.png)
+
+Aqui vemos o ip que foi fornecido
+
+![image](https://user-images.githubusercontent.com/70353348/233797145-72232fab-b5c1-4922-aa30-ad065c165835.png)
+
+Aqui vemos o DNS que foi fornecido
+
+![image](https://user-images.githubusercontent.com/70353348/233797181-c19e18eb-00f5-43a0-8795-16fbf6b98a33.png)
+
+# Serviço proxy (Squid)
+
+## Sobre
+
+O Squid é um servidor de proxy de cache web que é utilizado para melhorar a velocidade da internet armazenando em cache os arquivos e páginas da web frequentemente acessados, reduzindo assim o tráfego de internet e melhorando o desempenho geral da rede, além disso ele serve também como um bloqueador de conteúdo passando regras de bloqueio de acesso.
+
+## Instalando
+
+Para instalar o serviço é só digitar esse comando `apt install squid` que será baixado e instalado em seu computador.
+
+## Configurando
+
+Para começarmos vamos entrar na pasta do serviço `cd /etc/squid` e abrir o arquivo `nano squid.conf` 
+
+> :warning: É fortemente recomendável você ler todo esse arquivo pois o squid apresenta uma grande variedade de configurações e eu vou apresentar apenas uma parte dela.
+
+![image](https://user-images.githubusercontent.com/70353348/233801279-8564b619-4d75-48a8-944c-96fe4b292166.png)
+
+Após isso vamos limpar todo o arquivo com esse comando `echo "0" > squid.conf` esse comando escreverá 0 substituindo todos os dados do arquivo, assim o arquivo terá apenas um 0 dentro dele.
+
+![image](https://user-images.githubusercontent.com/70353348/233805776-7610769a-1bc7-4dff-811b-c5e81ad24124.png)
+
+Para configurar o squid temos esse exemplo de configuração.
+
+```
+http_port 3128 
+error_directory /usr/share/squid/errors/Portuguese
+cache_mem 1024 MB
+cache_dir ufs /var/spool/squid 1000 16 256
+maximum_object_size_in_memory 64 KB
+maximum_object_size 50 MB
+cache_swap_low 70
+cache_swap_high 95
+
+access_log daemon:/var/log/squid/access.log squid
+cache_log /var/log/squid/cache.log
+
+acl localnet src 192.168.43.0/24
+acl Safe_ports port 80 # http
+acl Safe_ports port 21 # ftp
+acl Safe_ports port 443 # https
+http_access deny !Safe_ports
+
+acl sitesproibidos url_regex -i "/etc/squid/sitesproibidos"
+http_access deny localnet sitesproibidos
+http_access allow localnet
+http_access allow all
+```
+
+> :warning: A ordem das configurações **importam**, primeiro você coloca as configurações especificas depois você pode permitir ou negar tudo, caso você permita ou nege logo no inicio do arquivo todas as configurações especificas abaixo seram **ignoradas**.
+
+Onde essas configurações siginificam: 
+
+**http_port 3128** - Configura a porta em que o Squid irá escutar conexões HTTP que no nosso caso é a 3128.
+
+**error_directory /usr/share/squid/errors/Portuguese** - Define o diretório em que o Squid irá buscar as páginas de erro para apresentar aos usuários em caso de acesso negado ou outro erro, no nosso caso o diretório é definido como /usr/share/squid/errors/Portuguese, indicando que as mensagens serão exibidas em português.
+
+**cache_mem 1024 MB** - Define a quantidade de memória RAM que o Squid irá usar para armazenar em cache as requisições feitas pelos clientes.
+
+**cache_dir ufs /var/spool/squid 1000 16 256** - Configura o diretório onde o Squid irá armazenar as páginas em cache em disco, bem como algumas opções de tamanho do cache.
+
+> ufs: é o tipo de sistema de arquivos usado para armazenar o cache. "ufs" significa "Unix File System" (Sistema de Arquivos Unix).
+
+> /var/spool/squid: é o diretório onde o cache será armazenado. 
+
+> 1000: é o tamanho máximo do cache em megabytes, nesse caso, o tamanho máximo é de 1000 MB.
+
+> 16: é o número máximo de subdiretórios no diretório de cache. Essa opção ajuda a limitar o tamanho do diretório de cache e melhorar a velocidade de acesso aos arquivos de cache.
+
+> 256: é o número máximo de objetos de cache em cada subdiretório e tem a mesma finalidade da anterior
+
+Como as pastas iram ficar com essa configuração 
+
+![image](https://user-images.githubusercontent.com/70353348/233805677-b3552ca8-26d4-4124-9e48-370482b59521.png)
+
+**maximum_object_size_in_memory 64 KB** - Define o tamanho máximo de objetos que serão armazenados na memória RAM do servidor.
+
+**maximum_object_size 50 MB** - Define o tamanho máximo de objetos que serão armazenados em disco.
+
+**cache_swap_low 70** - Define a porcentagem de uso do disco em que o Squid começa a mover objetos menos utilizados para o disco.
+
+**cache_swap_high 95** - Define a porcentagem de uso do disco em que o Squid começa a remover objetos menos utilizados para liberar espaço em disco.
+
+**access_log daemon /var/log/squid/access.log squid** - Configura o arquivo de log do Squid.
+
+**cache_log /var/log/squid/cache.log** - Configura o arquivo de log do cache do Squid.
+
+**acl localnet src 192.168.43.0/24** - Define uma lista de acesso para a rede local, permitindo que somente clientes dessa rede possam acessar o Squid.
+
+**acl Safe_ports port 80** - Define uma ACL para as portas seguras que serão acessadas pelo Squid nesse caso permite o acesso à porta 80.
+
+**http_access deny !Safe_ports** Define uma regra para negar o acesso a todas as portas que não estão listadas na ACL Safe_ports.
+
+**acl sitesproibidos url_regex -i "/etc/squid/sitesproibidos"** - Define uma lista de acesso para os sites proibidos, baseada em uma expressão regular definida no arquivo /etc/squid/sitesproibidos.
+
+> acl sitesproibidos: Cria uma lista de controle de acesso chamada "sitesproibidos".
+
+> url_regex: Especifica que a ACL deve usar uma expressão regular para comparar as URLs.
+
+> -i: Indica que a comparação deve ser case-insensitive.
+
+> "/etc/squid/sitesproibidos": Especifica o caminho do arquivo contendo a lista de sites proibidos que será usado como base para comparação na ACL "sitesproibidos".
+
+**http_access deny localnet sitesproibidos** - Define uma regra para negar o acesso aos sites proibidos pela ACL sitesproibidos para clientes da rede local.
+
+**http_access allow localnet** - Define uma regra para permitir o acesso total à rede local.
+
+**http_access allow all** - Define uma regra para permitir o acesso a todos os clientes.
+
+> :warning: Salve o arquivo!!
+
+Agora vamos criar o arquivo **sitesproibidos** com o comando `touch nome_do_arquivo` e vamos adicionar nele os sites que queremos bloquear
+
+![image](https://user-images.githubusercontent.com/70353348/233802854-7101dea1-c8c3-463b-9e98-0879057d100e.png)
+
+Aqui podemos adicionar a lista de todos os sites que queremos bloquear
+
+![image](https://user-images.githubusercontent.com/70353348/233806793-9e8af3b0-21dc-4efb-9bf9-d33035a88032.png)
+
+Agora vamos consigurar o arquivo `/proc/sys/net/ipv4/ip_forward` que é usado para ativar ou desativar o encaminhamento de pacotes IP entre as interfaces de rede de um sistema Linux, fazemos isso apenas mudando seu valor de 0 para 1 com o comando `echo 1 > /proc/sys/net/ipv4/ip_forward`
+
+> :warning: Após configurado **reinicie** o servidor para a configuração ser efetivada
+
+![image](https://user-images.githubusercontent.com/70353348/233803126-1243dbd8-cad0-4bd6-8920-03cfc8cdf1b4.png)
+
+Agora vamos rodar esse comando `iptables -t nat -A POSTROUTING -o enp0s3 -s 192.168.43.0/24 -j MASQUERADE` esse comando adiciona uma regra à tabela **nat** do iptables que permite o mascaramento de endereços de rede. 
+
+> A opção **-t nat** indica que estamos trabalhando na tabela de tradução de endereços de rede.
+
+> A opção **-A POSTROUTING** indica que estamos adicionando uma nova regra de pós roteamento.
+
+> **-o** é a opção que indica a interface de saída, ou seja, a interface pela qual os pacotes serão encaminhados.
+
+> **-s** é a opção que define a origem dos pacotes que serão mascarados.
+
+> **-j MASQUERADE** é a opção que faz o mascaramento de endereço. Quando essa opção é usada, o endereço de origem do pacote é alterado para o endereço IP da interface de saída.
+
+![image](https://user-images.githubusercontent.com/70353348/233803454-671b8b74-29cf-48b7-a7e9-575dc3e5c6d8.png)
+
+Após essas configurações reinicie e verifique o status
+
+![image](https://user-images.githubusercontent.com/70353348/233803758-469e9f7b-66e8-41c5-b6d5-b35d3fbc3671.png)
+
+Agora é para está tudo funcionando.
+
+---
+
+Vamos configurar o nosso sistema operacional (*no meu caso o PopOS*, caso você queira testar no windowns veja esse link, [windows-10-como-configurar-um-proxy](https://canaltech.com.br/windows/windows-10-como-configurar-um-proxy/)) para adicionar nosso proxy. Para isso vamos nas configurações e depois em rede.
+
+![image](https://user-images.githubusercontent.com/70353348/233807972-5a14b82b-ba21-4f6d-b4e4-c692ced47426.png)
+
+Em proxy de rede vamos adicionar nosso proxy manualmente
+
+![image](https://user-images.githubusercontent.com/70353348/233807978-ac1d83a7-0a6d-40d5-87d0-2cadb8b11106.png)
+
+Aqui fiz o teste tentando acessar o site que marquei como proibido, podemos ver que o squid não permitiu, como esperado.
+
+![image](https://user-images.githubusercontent.com/70353348/233804103-b317b662-6888-4400-b67b-0dbe3bdf6d8c.png)
+
+Com esse comando podemos ver o log em tempo real do nosso servidor `tail -f /var/log/squid/access.log`, aqui podemos os acessos que estava fazendo e ele bloqueando os do **pao.com**
+
+![image](https://user-images.githubusercontent.com/70353348/233804181-bd1f961f-1f80-4cca-95ae-e9ec68435e11.png)
+
+Para você que chegou até aqui tem um bônus, vamos personalizar nossa página de acesso negado ou qual quer outra que desejar. Basta ir para essa pasta `cd /usr/share/squid/errors/Portuguese/` onde estão as páginas HTML que aparecem em caso de erro. 
+
+![image](https://user-images.githubusercontent.com/70353348/233804666-22709fc0-28c2-4319-bd1c-1c9ecf76af20.png)
+
+
+Faça um backup antes de modificar `cp ERR_ACCESS_DENIED ERR_ACCESS_DENIED.bkp`
+
+Após isso é só modificar conforme queira o arquivo com `nano ERR_ACCESS_DENIED`
+
+![image](https://user-images.githubusercontent.com/70353348/233804683-e2482478-45a3-4905-8084-96c18b7bff66.png)
+
+Adicionei meu código
+
+![image](https://user-images.githubusercontent.com/70353348/233805075-e78a7cfe-aefc-41a5-978e-c21424c0bc59.png)
+
+> :warning: Salve, reinicie o serviço e veja funcionando 
+
+![image](https://user-images.githubusercontent.com/70353348/233805374-9f172579-21be-44d9-bbff-50c664818f93.png)
+
+---
+
+Após um tempinho de uso 
+
+![image](https://user-images.githubusercontent.com/70353348/233809164-753d753a-da83-4a1b-a27a-cb4525d7cd6f.png)
+
+
+# Serviço IPSec
+
+## Sobre
+
+IPSec (Internet Protocol Security) é um conjunto de protocolos utilizados para proteger a comunicação de dados em redes IP, ele foi criado para fornecer segurança para a comunicação entre redes, é utilizado em diversas aplicações, incluindo redes privadas virtuais (VPNs), conexões entre filiais de empresas, conexões com fornecedores, entre outras além disso é considerado uma das principais ferramentas para garantir a segurança na transmissão de informações em redes.
+
+## Instalando
+
+Para iniciarmos vamos instalar o IPSec com o comando `apt-get install strongswan` para baixar e instalar.
+
+## Configurando
+
+Para configurarmos nosso serviço vamos editar o seguinte arquivo `/etc/ipsec.conf`.
+
+![image](https://user-images.githubusercontent.com/70353348/234102530-9c9940a3-4800-4f0c-8f2c-6552894e64f6.png)
+
+Esse serviço a diversas configurações, essa que vou fazer é apenas uma delas e essa condiguração será feita para funcionar somente entre dois computadores, para nosso serviço funcionar corretamente irei configurar duas máquinas, no meu caso usarei mais uma maquina virtual.
+
+Vamos começar pela máquina 1 que será o servidor que estamos instalando todos os serviços.
+
+Nesse arquivo que estamos configurando vamos comentar a linha `config setup` e no final do arquivo adicionar as seguintes configurações:
+
+```
+config setup
+        strictcrlpolicy=yes
+        uniqueids = no
+
+conn myvpn
+        authby=secret
+        auto=start
+        keyexchange=ikev2
+        left=192.168.43.227
+        right=192.168.43.2
+        type=transport
+        esp=aes256-sha2_256!
+```
+
+Cada configuração dessa significa:
+
+**config setup** - indica o início das configurações do IPSec.
+
+**strictcrlpolicy=yes** - define a política de CRL (Certificate Revocation List) como rigorosa, sendo que a CRL é um conjunto de regras e procedimentos que definem como a lista de revogação de certificados é gerenciada e usada em uma rede de comunicação criptografada.
+
+**uniqueids = no** - Desativa IDs únicos.
+
+Em seguida, temos as configurações das conexões:
+
+**authby=secret** - Define que a autenticação será utilizando uma chave secreta compartilhada entre as duas máquinas.
+
+**auto=start:** - inicia a conexão automaticamente no momento do boot.
+
+**keyexchange=ikev2** - Define que o protocolo de troca de chaves que será utilizado para estabelecer a conexão VPN será o IKEv2 (Internet Key Exchange version 2). O IKEv2 é um protocolo de segurança que permite a negociação de chaves de criptografia e autenticação para estabelecer conexões VPN seguras entre dois dispositivos.
+
+Por fim, temos a configuração específica da conexão **myvpn**, com as seguintes opções:
+
+**left=192.168.43.227** - Define o endereço IP do lado esquerdo da conexão (ou seja, a origem).
+
+**right=192.168.43.2** - Define o endereço IP do lado direito da conexão (ou seja, o destino).
+
+**type=transport** - define que o IPsec operará no modo de transporte, que é usado para proteger o tráfego de um único protocolo entre duas máquinas.
+
+**esp=aes256-sha2_256!** - define o algoritmo de criptografia e o algoritmo de autenticação de integridade que serão usados para proteger o tráfego sendo o **aes256** o algoritmo de criptografia de 256 bits que protege o conteúdo do pacote IP, enquanto o **sha2_256** é o algoritmo de autenticação que verifica a integridade do pacote IP, já a exclamação **!** no final significa que a configuração não permite o uso de qualquer outro algoritmo de criptografia ou autenticação.
+
+![image](https://user-images.githubusercontent.com/70353348/235557001-7fc85fe4-2f50-47db-9684-7cdcc2b3941b.png)
+
+Agora vamos configurar o arquivo `/etc/ipsec.secrets` adicionando o seguinte código:
+
+```
+192.168.43.227 192.168.43.2 : PSK "pao"
+```
+Aqui colocamos novamente o IP de origem e depois o de destino e logo após PSK (Pre-Shared Key) que significa Chave Pré Compartilhada que é um método de autenticação, vamos digitar a senha que no meu caso coloquei **pao** (*escolha uma senha forte para o seu*).
+
+Agora vamos reiniciar e ver o status do serviço com `/etc/init.d/ipsec restart` e `/etc/init.d/ipsec status`
+
+![image](https://user-images.githubusercontent.com/70353348/234115070-fdf392d6-45c7-45cf-b83e-3783ea10c959.png)
+
+Outro comando para ver o status do serviço é o `watch ipsec statusall` 
+
+![image](https://user-images.githubusercontent.com/70353348/234116277-505d36e8-56aa-455a-9337-b23b696b18c7.png)
+
+Agora vamos configurar a segunda máquina agora
+
+Para configurarmos a segundo máquina será idêntica a primeira, o que muda é os IPs das duas máquinas trocam de lugar nos dois arquivos. No arquivo `/etc/ipsec.conf` você colocará esse código:
+
+```
+config setup
+         strictcrlpolicy=yes
+         uniqueids = no
+
+conn myvpn
+        authby=secret
+        auto=start
+        keyexchange=ikev2
+        left=192.168.43.2
+        right=192.168.43.227
+        type=transport
+        esp=aes256-sha2_256!
+```
+
+![image](https://user-images.githubusercontent.com/70353348/235557127-b4b12bca-39d8-455c-8add-20b7e53c15c8.png)
+
+
+E no arquivo `/etc/ipsec.secrets` vamos colocar:
+
+```
+192.168.43.2 192.168.43.227 : PSK "pao"
+```
+
+Colocando a mesma senha que a da maquina 1.
+
+![image](https://user-images.githubusercontent.com/70353348/234120873-f18ddd03-6884-4ff2-bb38-18ba480cda86.png)
+
+Após isso é só salvar tudo e reiniciar o serviço com o comando citado anteriormente.
+
+Agora vamos usar o comando `watch ipsec statusall` para vermos se está funcioando.
+
+![image](https://user-images.githubusercontent.com/70353348/234121691-23ebf85b-999d-43e2-a5e1-5cd0f4637c92.png)
+
+Vemos que está funcionando 
+
+---
+
+Fazendo o teste de ping vendo o trafego pelo wireshark
+
+![image](https://user-images.githubusercontent.com/70353348/234122130-ad09f9b2-f1e4-4d38-b018-c29f5c4f6ba7.png)
+
+![image](https://user-images.githubusercontent.com/70353348/235555287-edc2854f-c049-4dbb-aa2c-f8dccf84c066.png)
+
+Agora outro teste sem usar o serviço IPSec
+
+![image](https://user-images.githubusercontent.com/70353348/234126655-ffe3f9af-ad79-4ec4-b44c-1dc49e247aaf.png)
+
+Agora vou acessar o site do servidor pela maquina 2 com IPSec
+
+![image](https://user-images.githubusercontent.com/70353348/235556615-9ebeac45-72b1-4134-985f-178ad954091a.png)
+
+Agora sem IPSec
+
+![image](https://user-images.githubusercontent.com/70353348/235559703-f394cb9c-252b-4349-a671-939313ea09e1.png)
+
+---
+
+# Webmin
+
+## Sobre
+
+Webmin é um painel de controle web de código aberto que permite administrar de forma fácil e intuitiva servidores linux.
+
+Entre as principais funcionalidades do Webmin estão:
+
+ - Gerenciamento de usuários e grupos
+ - Configuração de serviços de rede, como Apache, DNS, SSH, FTP, entre outros
+ - Configuração de firewalls e sistemas de segurança
+ - Monitoramento de recursos de hardware, como uso de CPU, memória e disco
+ - Configuração de backups e restauração de dados
+ - Gerenciamento de bancos de dados, como MySQL e PostgreSQL
+ - Gerenciamento de arquivos e diretórios
+ 
+## Instalando
+
+Para instalar o webmin basta digitar esse comando `curl -o setup-repos.sh https://raw.githubusercontent.com/webmin/webmin/master/setup-repos.sh` e após executar esse comando `sh setup-repos.sh` após finalizar esse comando agora é só digitar `apt-get install webmin` após executar esse comando seu Webmin estará funcionando.
+
+## Detalhes
+
+Para acessar o Webmin é só digitar o seu ip na porta 10000 no meu caso `192.168.43.227:10000`, ao você acessar a página aparecerá esse aviso, mas não se preocupe, esse aviso apenas aparece pois o Webmin usa o protocolo **HTTPS** no qual a comunicação é criptgrafada, mas todo site que tem **HTTPS** para ser considerado seguro pelo navegador ele precisa da autênticação de terceiros e como no nosso caso não temos, o navegador considera inseguro, mas na verdade ele é seguro porém só não é autênticado.
+
+Para passar dessa parte é só selecionar **avançado** e depois em **clicar em Ir para 192.168.43.227 (não seguro)**.
+
+![image](https://user-images.githubusercontent.com/70353348/236026663-e213f404-d5dc-4ea3-858c-b36acd0ae39e.png)
+
+Na página de login vamos entrar com o usuário e senha do sistema, ou seja, a mesma que você usa para entrar no servidor.
+
+![image](https://user-images.githubusercontent.com/70353348/236030663-dd7cfa0d-fbde-4b20-8305-f811930a749b.png)
+
+Essa é a página inicial onde vemos o Dashboard, nela já podemos ver várias informações importantes como:
+
+
+> Nome do host do sistema
+
+> Sistema operacional	
+
+> Kernel e CPU	
+
+> Informações do processador
+
+> Tempo de atividade do sistema	
+
+> Processos em execução	
+
+![image](https://user-images.githubusercontent.com/70353348/235559162-2c98c424-63c6-42c5-af6e-0ffafc35f7ff.png)
+
+Indo no menu em servidores podemos ver os servidores que instalamos durante nossa jornada.
+
+![image](https://user-images.githubusercontent.com/70353348/236032915-93a05dd0-1f4a-4b72-8463-13f69ab8afca.png)
+
+Acessando o serviço de DHCP podemos ver as configurações que fizemos anteriormente
+
+![image](https://user-images.githubusercontent.com/70353348/236033844-1243d47c-541b-435f-8bee-c35063a7a128.png)
+
+Acessando a rede 192.168.43.0 que configuramos vemos mais detalhes 
+
+![image](https://user-images.githubusercontent.com/70353348/236033937-048d84be-18d4-452e-9f80-7d748be6ab0b.png)
+
+Acessando o serviço de proxy com squid vemos diversas configurações que podem ser feitas e ver as que já fizemos 
+
+![image](https://user-images.githubusercontent.com/70353348/236035094-23139d6a-f19f-45c1-912e-c7f73e5ca174.png)
+
+Podemos até editar o arquivo de configuração do serviço por aqui em **editor de arquivos de configuração** 
+
+![image](https://user-images.githubusercontent.com/70353348/236035457-3bc032af-517a-4eb9-a935-f703fb7e2e96.png)
+
+Caso o seu venha em outro idioma é só ir neste local para alterar para o idioma português. 
+
+![image](https://user-images.githubusercontent.com/70353348/236036544-cb31e034-c12a-4b24-bfbf-8fa268bdbf73.png)
+
+O webmin é um gerenciador completo para seu servidor, existem diversas funcionalidades, aqui apenas mostrei uma pequena amostra dele, fique avontade para usar e explorar melhor essa ferrementa muito legal.
+
+# Monitorix
+
+## Sobre
+
+Monitorix é uma ferramenta de monitoramento de sistema de código aberto que fornece uma visão geral de alto nível do desempenho do sistema e da rede em tempo real, usa um servidor web integrado para exibir suas informações através de uma interface web, é projetado para ser leve e fácil de usar, e pode ser usado em varios sistemas operacionais, incluindo Linux, BSD, Solaris e macOS, entre as informações que ele pode fornecer estão o uso de CPU, memória e disco, tráfego de rede, status do serviço e temperatura da CPU, entre outros.
+
+## Instalando
+
+Para instalar o monitorix basta digitar esse comando `sudo apt install monitorix` que o serviço será instlado 
+
+## Detalhes
+
+Após instalado para acessar o serviço é só ir no ip do seu site na porta 8080/monitorix no meu caso ficou assim `192.168.43.227:8080/monitorix`. Ao entrar pela primeira vez seu monitorix estará limpo, pois ele ainda não tem dados suficientes para exibir.
+
+![image](https://user-images.githubusercontent.com/70353348/236040442-b38a9320-869a-42f7-abde-627148fd2ff5.png)
+
+Conforme você for usando irá aparecer os dados do uso do seu servidor.
+
+![image](https://user-images.githubusercontent.com/70353348/235559091-b3d56feb-ecb8-47ac-8c05-5d11b3abc7b6.png)
+
+Ele exibe diversos gráficos como:
+
+> Uso da CPU
+
+> Uso da memória
+
+> Uso de disco
+
+> Uso de rede (taxa de transferência, pacotes, erros)
+
+> Atividade do sistema (processos em execução, interrupções)
+
+Entre outros
+
+![image](https://user-images.githubusercontent.com/70353348/236041425-f66eeedf-d85a-49f5-9c63-5c18d952d61a.png)
+
+# SSL
+
+## Sobre
+
+SSL (Secure Sockets Layer) é um protocolo de segurança que fornece criptografia e autenticação de informações transmitidas pela internet, ele atua quando um usuário acessa o site fazendo o navegador estabelecer uma conexão segura com o servidor por meio de criptografia de chave pública, isso garante que as informações transmitidas entre o navegador e o servidor sejam protegidas contra interceptação e roubo por terceiros.
+
+## Instalando
+
+Para instalar o SSL basta digitar esse comando `apt-get install openssl` que o SSL será instalado em seu servidor.
+
+## Configurando
+
+Para iniciar nossas configurações vamos primeiro habilitar nosso SSL no apache com o comando `a2enmod ssl` e agora vamos reiniciar o serviço, dessa vez iremos utilizar o comando `systemctl restart apache2` para reiniciar o apache.
+
+![image](https://user-images.githubusercontent.com/70353348/236050389-102a74ae-4f4d-457b-9791-a9d2c77fb0e7.png)
+
+Agora vamos criar a pasta **ssl** dentro da pasta do apache com esse comando `mkdir /etc/apache2/ssl`, será nessa pasta onde colocaremos nossos certificados.
+
+![image](https://user-images.githubusercontent.com/70353348/236053510-8c37552b-9a7a-4165-9473-f91df3682c9e.png)
+
+Agora vamos criar nossos certificados com o comando 
+`openssl req -x509 -nodes -days 365 -newkey rsa:4096 -keyout /etc/apache2/ssl/elvis.key -out /etc/apache2/ssl/elvis.crt`
+
+Onde:
+
+**openssl** - é o comando do serviço ssl
+
+**req** - Define que será realizada uma solicitação de certificado.
+
+**-x509** - Define que será gerado um certificado autoassinado, ou seja, sem a intervenção de uma autoridade certificadora.
+
+**-nodes** - Define que a chave privada não será criptografada com uma senha, facilitando sua utilização.
+
+**-days 365** - Define o prazo de validade do certificado autoassinado será de 365 dias.
+
+**-newkey rsa:4096** - Define que será gerada uma nova chave privada RSA de 4096 bits.
+
+**-keyout /etc/apache2/ssl/elvis.key** - Define o caminho e o nome do arquivo que conterá a chave privada gerada.
+
+**-out /etc/apache2/ssl/elvis.crt** - especifica o caminho e o nome do arquivo que conterá o certificado autoassinado gerado.
+
+Após executar o comando ele irá iniciar um formulário para você completar com algumas informações, como nosso servidor é para fins de aprendizado não colocarei as informações corretas, mas caso você faça isso em um servidor de produção recomenda-se inserir informações corretas.  
+
+![image](https://user-images.githubusercontent.com/70353348/236058319-574049bd-e03e-4b39-8ee0-fa1f912eda99.png)
+
+![image](https://user-images.githubusercontent.com/70353348/236059124-dd2e1419-24f1-49af-8ff7-e7115df943fc.png)
+
+Acessando a pasta vemos os nossos certificados criados.
+
+![image](https://user-images.githubusercontent.com/70353348/236059508-bcdfbebc-bb88-4b2a-bcb6-4a9e3c2a8293.png)
+
+![image](https://user-images.githubusercontent.com/70353348/236059681-a14e485b-d8a5-4a98-9ebb-264d4a65aa29.png)
+
+![image](https://user-images.githubusercontent.com/70353348/236059722-0b617321-3ac9-41f5-9829-1b18e5d4c380.png)
+
+Após criado vamos acessar a configuração do nosso ssl com o comando `nano /etc/apache2/sites-available/default-ssl.conf`, e em **SSLCertificateFile** vamos passar o endereço do nosso certificado e em **SSLCertificateKeyFile**
+ vamos passa o endereço da nossa chave privada, no meu caso `/etc/apache2/ssl/pao.crt` e `/etc/apache2/ssl/pao.key` respectivamente. 
+
+![image](https://user-images.githubusercontent.com/70353348/236060332-bb2ae94d-8ce5-4466-8dc4-989b96c4ee08.png)
+
+> :warning: após toda essa configuração não esqueça de reiniciar o serviço!
+
+O site apresentará o mesmo aviso citado anteriormente, mas é só aceitar os riscos para poder abrir o site.      
+
+![image](https://user-images.githubusercontent.com/70353348/236062878-f537a0e3-03fe-4091-a7e7-3d7fb5d49cc4.png)
+
+E agora temos nosso site funcionando com HTTPS com o nosso certificado SSL
+
+![image](https://user-images.githubusercontent.com/70353348/236063286-793bfddc-d992-4df8-ab94-6a07e09fd3cc.png)
+
+No Firefox podemos ver nosso certificado clicando no cadeado ao lado do link e depois clicando em **connection not secury** depois em **more information** e por último em **view certificate** 
+
+![image](https://user-images.githubusercontent.com/70353348/236063668-4c33ec06-8c7a-4899-b83c-a800ddfbbb56.png)
+
+Após isso abrirá a página com as informações sobre o seu certificado, e aquele formulário que preenchemos aparecerá as informações aqui.
+
+![image](https://user-images.githubusercontent.com/70353348/236064676-fd1c7b8c-a0c4-44a8-8886-fe3aed4b4d3c.png)
+
+:rocket:
+
+# VPN
+
+## Sobre
+
+VPN (Virtual Private Network) é uma tecnologia que permite a conexão segura entre dois dispositivos ou redes através da Internet, o objetivo principal da VPN é garantir a privacidade e segurança dos dados transmitidos pela rede, criando um "túnel" criptografado entre os dispositivos, dessa forma é possivel mascarar seu ip real trazendo mais segurança ao navegar pela internet.
+
+## Instalando
+
+Para instalarmos usaremos esse comando `wget https://git.io/vpn -O openvpn-install.sh && bash openvpn-install.sh`, ele irá baixar e iniciar a instalação.
+
+## Configurando
+
+Ele tem um pequeno formulário de configuração de instalação onde primeiro ele irá perguntar o ip da sua máquina, no meu caso o ip da minha máquina é `192.168.43.227`
+
+A segunda pergunta é qual protocolo de comunicação você irá utilizar, escolhi UDP como recomendado pois esse protocolo tem uma comunicação mais veloz.
+
+A terceira opção pergunta qual porta você irá utilizar, apertando `enter` sem digitar nada ele define a porta 1194, foi o que eu fiz.
+
+A quarta opção pergunta qual o DNS que seu cliente usará, no meu caso escolhi a opção 3
+
+E por fim ele pergunta qual o nome do cliente, nesse caso fica a seu critério qual nome você colocará.
+
+![Captura de tela de 2023-05-02 22-54-58](https://user-images.githubusercontent.com/70353348/236066832-f42cb64b-3aea-4aaa-9950-5d53788771c3.png)
+
+Após isso ele criará o arquivo de configuração do seu cliente que ficará na pasta `/root`, agora é só enviar para seu cliente esse arquivo no qual ele importará em seu sistema.
+
+![image](https://user-images.githubusercontent.com/70353348/236068740-fbe2bf9c-01d8-4d50-bc84-68fec1117294.png)
+
+No PopOs podemos fazer essa importação somente indo na configurações do sistema, depois em Rede e é só clicar no **+** na VPN
+
+![image](https://user-images.githubusercontent.com/70353348/236069184-67aad8ac-eaba-40ac-bc4c-32b57ba0a881.png)
+
+Após isso é só clicar em **importar de arquivo** 
+
+![image](https://user-images.githubusercontent.com/70353348/236069578-cb722f14-7df1-475e-89cb-497d17ff9d2c.png)
+
+Selecionar seu arquivo 
+
+![image](https://user-images.githubusercontent.com/70353348/236069694-0ee8b160-4754-45ba-9a05-b6eb4d3f6c72.png)
+
+E clicar em adicionar
+
+![image](https://user-images.githubusercontent.com/70353348/236070016-996412f2-a603-4865-afdb-893949b2741c.png)
+
+Agora é só ligar sua VPN e usar avontade
+
+![image](https://user-images.githubusercontent.com/70353348/236070370-f2230ffc-dffb-4fc9-a9a5-84659aa4b91d.png)
+
+Vendo Trafego de rede usando VPN, podemos ver que todos os pacotes são criptografados 
+
+![image](https://user-images.githubusercontent.com/70353348/236071541-0bd15d06-bd10-4172-b97d-333662a3cd32.png)
+
+Usando `ifconfig` podemos ver o ip do túneo que a VPN criou para se comunicar com o servidor
+
+![image](https://user-images.githubusercontent.com/70353348/236071828-90c8ce3b-ea8b-4260-afa5-60c0331bb715.png)
+
+Caso queiram Adicionar um novo cliente, remover um cliente ou remover o serviço de VPN do seu servidor basta executar o arquivo de instalação novamente com o comando `bash openvpn-install.sh` na pasta onde você baixou o arquivo e selecionar a opção que deseja.
+
+![image](https://user-images.githubusercontent.com/70353348/236072686-8b3a17cd-d1d6-448b-bb29-b7fc09524786.png)
+
+
+Que bom que chegou até aqui, chegamos ao fim de nossa jornada, mas não vá embora aproveite e veja mais em [Elvis Rodrigues Almeida](https://github.com/Elvis-Almeida) :rocket: Até mais!!
+
