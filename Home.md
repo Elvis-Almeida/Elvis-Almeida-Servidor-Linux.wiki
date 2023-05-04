@@ -1,4 +1,4 @@
-<img width="100%" src="https://user-images.githubusercontent.com/70353348/236083969-0c4c2d42-41fb-403b-995a-7ce07ae86ea8.gif">
+<img width="100%" src="https://user-images.githubusercontent.com/70353348/236085244-038610c2-e820-4cc0-8985-1577d742ebdb.gif">
 
 # Sejam bem vindos
 
