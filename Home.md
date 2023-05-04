@@ -2,3 +2,6 @@
 
 # Sejam bem vindos
 
+### A jornada para a criação do servidor começa aqui 🚀
+
+
